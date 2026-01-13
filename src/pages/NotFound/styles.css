@@ -1,0 +1,38 @@
+
+
+.not-found-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.not-found-img {
+    width: 100%;
+    max-width: 700px;
+}
+
+.not-found {
+    font-size: 24px;
+}
+
+.not-found-p {
+    font-size: 16px;
+}
+
+.not-found-a {
+    color: #b6ff3b;
+    text-decoration: none;
+    padding: 10px 30px;
+    border: 1px solid;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 16px;
+    transition: all .5s linear;
+}
+
+.not-found-a:hover {
+    background-color: #b6ff3b;
+    color: #000;
+}

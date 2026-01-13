@@ -1,0 +1,157 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+.home-container {
+    height: 100vh;
+    width: 100%;
+    max-width: 600px;
+    background-color: #0b0b0b;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.home-container span {
+    margin: 20px;
+
+}
+
+.form {
+    width: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form input {
+    background: transparent;
+    border: 1px solid #2a2a2a;
+    border-radius: 14px;
+    padding: 14px 16px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    width: 100%;
+}
+
+.form input::placeholder {
+    color: #8b8b8b;
+}
+
+.form input:focus {
+    border-color: #b6ff3b;
+}
+
+/* BOTÃO LOGIN */
+.form button {
+    margin-top: 8px;
+    background: #b6ff3b;
+    color: #000;
+    border: none;
+    border-radius: 16px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.2s ease;
+    width: 100%;
+}
+
+.form button:hover {
+    filter: brightness(0.9);
+}
+
+/* SOCIAL LOGIN */
+.social-login {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 24px;
+    text-align: center;
+}
+
+.social-login p {
+    font-size: 13px;
+    color: #8b8b8b;
+    margin-bottom: 16px;
+    position: relative;
+}
+
+.social-login p::before,
+.social-login p::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 30%;
+    height: 1px;
+    background: #2a2a2a;
+}
+
+.social-login p::before {
+    left: 0;
+}
+
+.social-login p::after {
+    right: 0;
+}
+
+.social-login div {
+    display: flex;
+    gap: 12px;
+}
+
+/* BOTÕES GOOGLE / APPLE */
+.social-login button {
+    flex: 1;
+    background: transparent;
+    border: 1px solid #2a2a2a;
+    border-radius: 14px;
+    padding: 12px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease, border 0.2s ease;
+}
+
+.social-login button img {
+    width: 18px;
+    height: 18px;
+}
+
+.social-login button:hover {
+    background: #151515;
+    border-color: #3a3a3a;
+}
+
+/* LINKS INFERIORES */
+.other {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 20px;
+    font-size: 13px;
+    color: #8b8b8b;
+}
+
+.other a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.other a:hover {
+    text-decoration: underline;
+}
+
+.forgot-password {
+    display: block;
+    margin-bottom: 8px;
+}
