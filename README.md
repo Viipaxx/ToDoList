@@ -1,70 +1,147 @@
-# Getting Started with Create React App
+# 📋 To Do List com Firebase
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplicação web desenvolvida em **React** com autenticação usando
+**Firebase Authentication**, controle de sessão global e **rotas
+protegidas**.\
+O projeto permite cadastro, login (inclusive social) e acesso restrito a
+uma área administrativa.
 
-## Available Scripts
+------------------------------------------------------------------------
 
-In the project directory, you can run:
+## 🚀 Funcionalidades
 
-### `npm start`
+-   Cadastro de usuário com **e-mail e senha**
+-   Login com **e-mail e senha**
+-   Login social com **Google**
+-   Login social com **Apple**
+-   Controle de sessão com Firebase Auth
+-   **Rotas privadas protegidas**
+-   Redirecionamento automático após autenticação
+-   Página 404 (NotFound)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+------------------------------------------------------------------------
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🧱 Estrutura do Projeto
 
-### `npm test`
+    src/
+     ├── assets/
+     │   ├── apple.svg
+     │   ├── google.svg
+     │   └── NotFound.gif
+     │
+     ├── pages/
+     │   ├── Home/
+     │   │   ├── index.js
+     │   │   └── styles.css
+     │   │
+     │   ├── Register/
+     │   │   └── index.js
+     │   │
+     │   ├── Admin/
+     │   │   ├── index.js
+     │   │   └── styles.css
+     │   │
+     │   └── NotFound/
+     │       ├── index.js
+     │       └── styles.css
+     │
+     ├── routes/
+     │   ├── index.js
+     │   └── Private.js
+     │
+     ├── firebaseConnection.js
+     ├── App.js
+     ├── index.js
+     └── index.css
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+------------------------------------------------------------------------
 
-### `npm run build`
+## 🛠️ Tecnologias Utilizadas
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+-   **React**
+-   **React Router DOM**
+-   **Firebase**
+    -   Authentication
+    -   Firestore
+-   **JavaScript**
+-   **CSS**
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+------------------------------------------------------------------------
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🔐 Autenticação e Rotas Privadas
 
-### `npm run eject`
+A autenticação é gerenciada pelo **Firebase Authentication**,
+utilizando:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+-   Email e senha
+-   Google Sign-In (popup)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+O controle de acesso é feito por uma **rota privada (`Private.js`)**,
+que: - Observa o estado de autenticação com `onAuthStateChanged` -
+Aguarda o carregamento do Firebase antes de decidir - Bloqueia usuários
+não autenticados - Redireciona automaticamente para a rota de login
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+A rota `/admin` só pode ser acessada por usuários autenticados.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+------------------------------------------------------------------------
 
-## Learn More
+## ▶️ Como Rodar o Projeto
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### 1. Clonar o repositório
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+``` bash
+git clone <https://github.com/Viipaxx/ToDoList.git>
+```
 
-### Code Splitting
+### 2. Instalar as dependências
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+``` bash
+npm install
+```
 
-### Analyzing the Bundle Size
+### 3. Configurar o Firebase
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+No arquivo `firebaseConnection.js`, insira as credenciais do seu projeto
+Firebase:
 
-### Making a Progressive Web App
+``` js
+const firebaseConfig = {
+  apiKey: "...",
+  authDomain: "...",
+  projectId: "...",
+  storageBucket: "...",
+  messagingSenderId: "...",
+  appId: "..."
+};
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+No Firebase Console, certifique-se de: - Ativar **Authentication** -
+Habilitar **Email/Password** - Habilitar **Google Provider** - Habilitar **Apple Provider** - Adicionar
+`localhost` nos domínios autorizados
 
-### Advanced Configuration
+------------------------------------------------------------------------
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### 4. Rodar o projeto
 
-### Deployment
+``` bash
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+A aplicação estará disponível em:
 
-### `npm run build` fails to minify
+    http://localhost:3000
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+------------------------------------------------------------------------
+
+## 📌 Observações Importantes
+
+-   O login com Google utiliza **popup**, ideal para desktop
+-   Para mobile ou Safari, pode ser substituído por `signInWithRedirect`
+-   O bloqueio de rotas evita acesso direto via URL
+-   O estado de autenticação persiste após reload da página
+
+------------------------------------------------------------------------
+
+## 📄 Licença
+
+Projeto desenvolvido para fins de estudo.

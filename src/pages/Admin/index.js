@@ -75,7 +75,7 @@ export default function Admin() {
       status: 'in progress'
     })
       .then(() => {
-        console.log("TAREFA REGISTRADA")
+        console.log("Task added.")
         setInputTask('')
       })
       .catch((error) => {
@@ -133,12 +133,12 @@ export default function Admin() {
       taskName: inputTask
     })
       .then(() => {
-        console.log("TAREFA ATUALIZADA")
+        console.log("Task updated.")
         setInputTask('')
         setEdit({})
       })
       .catch(() => {
-        console.log("ERRO AO ATUALIZAR")
+        console.log("Error updating.")
         setInputTask('')
         setEdit({})
       })
@@ -150,7 +150,6 @@ export default function Admin() {
 
   return (
     <div className="admin-container">
-      {console.log(tasks)}
       <h1>Your To Do</h1>
 
       <form className="form-task" onSubmit={handleRegister}>

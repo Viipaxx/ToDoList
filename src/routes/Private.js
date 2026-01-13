@@ -19,7 +19,6 @@ export default function Private({ children }) {
                         uid: user.uid,
                         email: user.email
                     }
-                    console.log(userData)
                     localStorage.setItem("@detailUser", JSON.stringify(userData))
                     setLoading(false)
                     setSigned(true)
